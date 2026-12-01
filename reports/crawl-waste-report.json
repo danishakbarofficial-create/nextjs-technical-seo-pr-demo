@@ -1,0 +1,70 @@
+{
+  "mode": "before",
+  "total_hits": 50000,
+  "waste_hits": 29101,
+  "waste_pct": 58.2,
+  "by_category": [
+    {
+      "category": "canonical_core",
+      "hits": 20899,
+      "share_pct": 41.8,
+      "wasted_hits": 0
+    },
+    {
+      "category": "faceted_params",
+      "hits": 13004,
+      "share_pct": 26.01,
+      "wasted_hits": 13004
+    },
+    {
+      "category": "deep_pagination",
+      "hits": 9111,
+      "share_pct": 18.22,
+      "wasted_hits": 9111
+    },
+    {
+      "category": "thin_or_zero_result",
+      "hits": 6986,
+      "share_pct": 13.97,
+      "wasted_hits": 6986
+    }
+  ],
+  "by_bot": [
+    {
+      "bot": "Googlebot",
+      "hits": 28072,
+      "wasted_hits": 16425,
+      "waste_pct": 58.51
+    },
+    {
+      "bot": "OAI-SearchBot",
+      "hits": 6956,
+      "wasted_hits": 4021,
+      "waste_pct": 57.81
+    },
+    {
+      "bot": "GPTBot",
+      "hits": 4930,
+      "wasted_hits": 2873,
+      "waste_pct": 58.28
+    },
+    {
+      "bot": "ClaudeBot",
+      "hits": 4035,
+      "wasted_hits": 2306,
+      "waste_pct": 57.15
+    },
+    {
+      "bot": "PerplexityBot",
+      "hits": 3485,
+      "wasted_hits": 2003,
+      "waste_pct": 57.47
+    },
+    {
+      "bot": "Bingbot",
+      "hits": 2522,
+      "wasted_hits": 1473,
+      "waste_pct": 58.41
+    }
+  ]
+}
