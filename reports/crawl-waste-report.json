@@ -1,70 +1,70 @@
 {
-  "mode": "before",
+  "mode": "after",
   "total_hits": 50000,
-  "waste_hits": 29101,
-  "waste_pct": 58.2,
+  "waste_hits": 1319,
+  "waste_pct": 2.64,
   "by_category": [
     {
       "category": "canonical_core",
-      "hits": 20899,
-      "share_pct": 41.8,
+      "hits": 34015,
+      "share_pct": 68.03,
       "wasted_hits": 0
     },
     {
-      "category": "faceted_params",
-      "hits": 13004,
-      "share_pct": 26.01,
-      "wasted_hits": 13004
+      "category": "healthy_pagination",
+      "hits": 7604,
+      "share_pct": 15.21,
+      "wasted_hits": 0
+    },
+    {
+      "category": "noindex_pruned",
+      "hits": 7062,
+      "share_pct": 14.12,
+      "wasted_hits": 0
     },
     {
       "category": "deep_pagination",
-      "hits": 9111,
-      "share_pct": 18.22,
-      "wasted_hits": 9111
-    },
-    {
-      "category": "thin_or_zero_result",
-      "hits": 6986,
-      "share_pct": 13.97,
-      "wasted_hits": 6986
+      "hits": 1319,
+      "share_pct": 2.64,
+      "wasted_hits": 1319
     }
   ],
   "by_bot": [
     {
       "bot": "Googlebot",
-      "hits": 28072,
-      "wasted_hits": 16425,
-      "waste_pct": 58.51
+      "hits": 28139,
+      "wasted_hits": 737,
+      "waste_pct": 2.62
     },
     {
       "bot": "OAI-SearchBot",
-      "hits": 6956,
-      "wasted_hits": 4021,
-      "waste_pct": 57.81
+      "hits": 6971,
+      "wasted_hits": 193,
+      "waste_pct": 2.77
     },
     {
       "bot": "GPTBot",
-      "hits": 4930,
-      "wasted_hits": 2873,
-      "waste_pct": 58.28
+      "hits": 5030,
+      "wasted_hits": 128,
+      "waste_pct": 2.54
     },
     {
       "bot": "ClaudeBot",
-      "hits": 4035,
-      "wasted_hits": 2306,
-      "waste_pct": 57.15
+      "hits": 3928,
+      "wasted_hits": 97,
+      "waste_pct": 2.47
     },
     {
       "bot": "PerplexityBot",
-      "hits": 3485,
-      "wasted_hits": 2003,
-      "waste_pct": 57.47
+      "hits": 3425,
+      "wasted_hits": 94,
+      "waste_pct": 2.74
     },
     {
       "bot": "Bingbot",
-      "hits": 2522,
-      "wasted_hits": 1473,
-      "waste_pct": 58.41
+      "hits": 2507,
+      "wasted_hits": 70,
+      "waste_pct": 2.79
     }
   ]
 }
