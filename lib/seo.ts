@@ -1,24 +1,38 @@
 import type { Metadata } from "next";
 import { LOCALE_PREFIXES, type ListingQueryResult } from "./programs";
 
+export const DEEP_PAGINATION_LIMIT = 10;
+export const MIN_INDEXABLE_RESULTS = 3;
+
 /**
- * BASELINE (v1 - BEFORE FIX):
- * Intentionally mirrors real multi-locale Next.js listing bugs:
- * 1. Emits Page-1 hreflang alternates on ?page=2+ and parameterized URLs (hreflang/canonical mismatch).
- * 2. Keeps thin (< 3 results) and zero-result listing pages indexable ("index, follow").
- * 3. Does not enforce a deep-pagination noindex threshold (page > 10) or strip faceted params from canonicals consistently.
+ * FIXED (v2 - PR #1):
+ * 1. Prevents hreflang/canonical mismatches by emitting hreflang ONLY on clean Page-1 canonical listings.
+ * 2. Enforces noindex, follow for zero-result/thin (< 3 programs), deep pagination (page > 10),
+ *    and faceted/sorted parameter URLs (?fl=, ?cv=, ?tg=, ?sort=).
+ * 3. Strips faceted/tracking params from canonical URLs so canonical always points to the clean base path.
  */
 export function buildListingMetadata(result: ListingQueryResult): Metadata {
   const baseUrl = `${LOCALE_PREFIXES[result.locale]}/${result.slugPath}`;
-  const canonicalUrl =
-    result.page > 1 ? `${baseUrl}?page=${result.page}` : baseUrl;
 
-  const languages: Record<string, string> = {
-    "x-default": `${LOCALE_PREFIXES.en}/${result.slugPath}`,
-    en: `${LOCALE_PREFIXES.en}/${result.slugPath}`,
-    es: `${LOCALE_PREFIXES.es}/${result.slugPath}`,
-    "fr-fr": `${LOCALE_PREFIXES["fr-fr"]}/${result.slugPath}`,
-  };
+  const isThinOrZero = result.totalCount < MIN_INDEXABLE_RESULTS;
+  const isDeepPagination = result.page > DEEP_PAGINATION_LIMIT;
+  const shouldIndex = !isThinOrZero && !isDeepPagination && !result.hasFilterParams;
+
+  const canonicalUrl =
+    !result.hasFilterParams && result.page > 1
+      ? `${baseUrl}?page=${result.page}`
+      : baseUrl;
+
+  const isCleanPageOne = shouldIndex && result.page === 1;
+
+  const languages: Record<string, string> | undefined = isCleanPageOne
+    ? {
+        "x-default": `${LOCALE_PREFIXES.en}/${result.slugPath}`,
+        en: `${LOCALE_PREFIXES.en}/${result.slugPath}`,
+        es: `${LOCALE_PREFIXES.es}/${result.slugPath}`,
+        "fr-fr": `${LOCALE_PREFIXES["fr-fr"]}/${result.slugPath}`,
+      }
+    : undefined;
 
   return {
     title:
@@ -27,13 +41,12 @@ export function buildListingMetadata(result: ListingQueryResult): Metadata {
         : `${result.totalCount} Study Programs Abroad`,
     description: `Browse ${result.totalCount} verified university programs across Europe and online.`,
     robots: {
-      index: true,
+      index: shouldIndex,
       follow: true,
     },
     alternates: {
       canonical: canonicalUrl,
-      // BUG: Always attaches Page-1 hreflang URLs even when canonicalUrl is ?page=2..N
-      languages,
+      ...(languages ? { languages } : {}),
     },
   };
 }
@@ -42,12 +55,20 @@ export function buildListingJsonLd(result: ListingQueryResult) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    url: `${LOCALE_PREFIXES[result.locale]}/${result.slugPath}`,
     numberOfItems: result.totalCount,
     itemListElement: result.programs.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: p.title,
-      url: `${LOCALE_PREFIXES[result.locale]}/${p.id}`,
+      item: {
+        "@type": "Course",
+        name: p.title,
+        provider: {
+          "@type": "CollegeOrUniversity",
+          name: p.institution,
+        },
+        url: `${LOCALE_PREFIXES[result.locale]}/${p.id}`,
+      },
     })),
   };
 }
